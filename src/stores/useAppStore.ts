@@ -9,29 +9,46 @@ const DEFAULT_GEARS: SimpleGearItem[] = [
 ].map((t) => ({ teeth: t, quantity: t % 5 === 0 ? 2 : 1 }));
 
 interface AppState {
+  theme: 'dark' | 'light';
   gears: SimpleGearItem[];
   formulaConfig: FormulaConfig;
 
-  // Single Inventory Operations
+  // Actions
+  toggleTheme: () => void;
   addGear: (teeth: number, quantity: number) => void;
   deleteGear: (teeth: number) => void;
   updateGearQuantity: (teeth: number, quantity: number) => void;
   importGears: (gears: SimpleGearItem[]) => void;
-
-  // Formula Configuration
   updateFormulaConfig: (data: Partial<FormulaConfig>) => void;
 }
 
 export const useAppStore = create<AppState>()(
   persist(
     (set) => ({
+      theme: 'dark',
       gears: DEFAULT_GEARS,
       formulaConfig: {
         indexFormula: 'Required Teeth = (A/B) × (C/D)',
         diffFormula: '(K * sin(Helix)) / (M * S) = (A/B) × (C/D)',
-        useMachineConstant: false, // Unchecked by default
+        useMachineConstant: false,
         defaultMachineConstant: 24,
         defaultDiffConstant: 9.549296,
+      },
+
+      toggleTheme: () => {
+        set((state) => {
+          const nextTheme = state.theme === 'dark' ? 'light' : 'dark';
+          if (typeof document !== 'undefined') {
+            if (nextTheme === 'dark') {
+              document.documentElement.classList.add('dark');
+              document.documentElement.classList.remove('light');
+            } else {
+              document.documentElement.classList.remove('dark');
+              document.documentElement.classList.add('light');
+            }
+          }
+          return { theme: nextTheme };
+        });
       },
 
       addGear: (teeth, quantity) => {

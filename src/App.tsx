@@ -1,16 +1,32 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Header } from './components/layout/Header';
 import { Sidebar } from './components/layout/Sidebar';
 import { MobileNav } from './components/layout/MobileNav';
 import { IndexCalculator } from './pages/IndexCalculator';
 import { DiffCalculator } from './pages/DiffCalculator';
 import { InventoryPage } from './pages/InventoryPage';
+import { useAppStore } from './stores/useAppStore';
 
 export function App() {
   const [activeTab, setActiveTab] = useState<string>('index');
+  const { theme } = useAppStore();
+
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.documentElement.classList.remove('light');
+    } else {
+      document.documentElement.classList.remove('dark');
+      document.documentElement.classList.add('light');
+    }
+  }, [theme]);
 
   return (
-    <div className="h-screen w-screen bg-[#0B1020] text-slate-100 flex flex-col font-sans overflow-hidden selection:bg-blue-600 selection:text-white">
+    <div
+      className={`h-screen w-screen flex flex-col font-sans overflow-hidden selection:bg-blue-600 selection:text-white transition-colors duration-200 ${
+        theme === 'dark' ? 'bg-[#0B1020] text-slate-100' : 'bg-slate-100 text-slate-900'
+      }`}
+    >
       {/* Top Header Branding */}
       <Header />
 

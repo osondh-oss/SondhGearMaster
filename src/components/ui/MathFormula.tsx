@@ -1,4 +1,5 @@
 import React from 'react';
+import { useAppStore } from '../../stores/useAppStore';
 
 interface MathFormulaProps {
   useMachineConstant: boolean;
@@ -11,41 +12,46 @@ export const MathFormula: React.FC<MathFormulaProps> = ({
   machineConstant = 24,
   type = 'index',
 }) => {
+  const { theme } = useAppStore();
+  const isDark = theme === 'dark';
+
   if (type === 'differential') {
     return (
-      <div className="flex items-center justify-center font-mono text-sm md:text-base text-slate-100 py-1">
+      <div className={`flex items-center justify-center font-mono text-xs sm:text-base py-1 ${isDark ? 'text-slate-100' : 'text-slate-800'}`}>
         <div className="flex flex-col items-center px-2">
-          <span className="text-blue-400 border-b border-slate-600 px-2 pb-0.5 font-bold">
+          <span className={`border-b font-bold px-2 pb-0.5 ${isDark ? 'text-blue-400 border-slate-600' : 'text-blue-600 border-slate-300'}`}>
             K × sin(Helix °)
           </span>
-          <span className="text-slate-300 pt-0.5 font-bold">Module (M) × Starts (S)</span>
+          <span className={`pt-0.5 font-bold ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>Module (M) × Starts (S)</span>
         </div>
-        <span className="text-slate-500 font-sans font-bold px-3">=</span>
-        <div className="font-bold text-emerald-400 tracking-wider">
-          <span className="text-blue-400">(A / B)</span> × <span className="text-cyan-400">(C / D)</span>
+        <span className={`font-sans font-bold px-2 sm:px-3 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>=</span>
+        <div className="font-bold tracking-wider">
+          <span className={isDark ? 'text-blue-400' : 'text-blue-600'}>(A / B)</span> ×{' '}
+          <span className={isDark ? 'text-cyan-400' : 'text-cyan-600'}>(C / D)</span>
         </div>
       </div>
     );
   }
 
-  // Index Formula: With or Without Machine Constant
+  // Index Formula
   return (
-    <div className="flex items-center justify-center font-mono text-sm md:text-base text-slate-100 py-1">
+    <div className={`flex items-center justify-center font-mono text-xs sm:text-base py-1 ${isDark ? 'text-slate-100' : 'text-slate-800'}`}>
       {useMachineConstant ? (
         <div className="flex flex-col items-center px-2">
-          <span className="text-blue-400 border-b border-slate-600 px-2 pb-0.5 font-bold">
+          <span className={`border-b font-bold px-2 pb-0.5 ${isDark ? 'text-blue-400 border-slate-600' : 'text-blue-600 border-slate-300'}`}>
             Machine Constant ({machineConstant})
           </span>
-          <span className="text-slate-300 pt-0.5 font-bold">Required Teeth (N)</span>
+          <span className={`pt-0.5 font-bold ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>Required Teeth (N)</span>
         </div>
       ) : (
-        <div className="px-2 font-bold text-blue-400">Required Teeth (N)</div>
+        <div className={`px-2 font-bold ${isDark ? 'text-blue-400' : 'text-blue-600'}`}>Required Teeth (N)</div>
       )}
 
-      <span className="text-slate-500 font-sans font-bold px-3">=</span>
+      <span className={`font-sans font-bold px-2 sm:px-3 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>=</span>
 
-      <div className="font-bold text-emerald-400 tracking-wider">
-        <span className="text-blue-400">(A / B)</span> × <span className="text-cyan-400">(C / D)</span>
+      <div className="font-bold tracking-wider">
+        <span className={isDark ? 'text-blue-400' : 'text-blue-600'}>(A / B)</span> ×{' '}
+        <span className={isDark ? 'text-cyan-400' : 'text-cyan-600'}>(C / D)</span>
       </div>
     </div>
   );
