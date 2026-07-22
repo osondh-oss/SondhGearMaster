@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Header } from './components/layout/Header';
 import { Sidebar } from './components/layout/Sidebar';
+import { MobileNav } from './components/layout/MobileNav';
 import { IndexCalculator } from './pages/IndexCalculator';
 import { DiffCalculator } from './pages/DiffCalculator';
 import { InventoryPage } from './pages/InventoryPage';
@@ -13,18 +14,21 @@ export function App() {
       {/* Top Header Branding */}
       <Header />
 
-      {/* Main View Area with Left Sidebar Navigation */}
+      {/* Main View Area */}
       <div className="flex-1 flex overflow-hidden min-h-0">
-        {/* Modern Left Sidebar Navigation */}
+        {/* Desktop Left Sidebar Navigation */}
         <Sidebar activeTab={activeTab} onTabChange={(tab) => setActiveTab(tab)} />
 
         {/* Central Calculation Viewport */}
-        <main className="flex-1 overflow-hidden p-4">
+        <main className="flex-1 overflow-hidden p-2.5 sm:p-4">
           {activeTab === 'index' && <IndexCalculator />}
           {activeTab === 'differential' && <DiffCalculator />}
           {activeTab === 'inventory' && <InventoryPage />}
         </main>
       </div>
+
+      {/* Phone Mobile Bottom Navigation */}
+      <MobileNav activeTab={activeTab} onTabChange={(tab) => setActiveTab(tab)} />
     </div>
   );
 }

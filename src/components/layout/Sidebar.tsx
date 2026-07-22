@@ -14,7 +14,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
   ];
 
   return (
-    <aside className="w-56 bg-[#111827] border-r border-white/10 p-3 flex flex-col justify-between shrink-0 select-none shadow-glass">
+    <aside className="hidden md:flex w-56 bg-[#111827] border-r border-white/10 p-3 flex-col justify-between shrink-0 select-none shadow-glass">
       {/* Navigation List */}
       <div className="space-y-1.5">
         {items.map((item) => {
