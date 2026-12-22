@@ -1,0 +1,35 @@
+stages:
+  - build
+  - android
+
+build_web:
+  stage: build
+  image: node:20-alpine
+  script:
+    - npm ci
+    - npm run build
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 day
+  only:
+    - main
+
+build_android_apk:
+  stage: android
+  image: mingc/android-build-box:latest
+  needs:
+    - build_web
+  script:
+    - npm ci
+    - npx cap sync android
+    - cd android
+    - chmod +x gradlew
+    - ./gradlew assembleDebug --no-daemon
+  artifacts:
+    name: "SondhGearMaster-debug-apk"
+    paths:
+      - android/app/build/outputs/apk/debug/app-debug.apk
+    expire_in: 30 days
+  only:
+    - main
