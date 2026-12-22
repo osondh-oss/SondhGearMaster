@@ -123,10 +123,10 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({
                       isBest ? 'bg-[#34C759]/[0.06] dark:bg-[#30D158]/[0.07]' : ''
                     }`}
                   >
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center gap-2">
+                    <div className="flex items-center justify-between gap-2 mb-2.5">
+                      <div className="flex items-center gap-2 min-w-0">
                         <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold ${
+                          className={`inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold shrink-0 ${
                             isBest
                               ? 'bg-[#34C759]/15 text-[#1D7A36] dark:text-[#30D158]'
                               : 'bg-black/[0.05] dark:bg-white/[0.08] text-[#6E6E73] dark:text-[#A1A1AA]'
@@ -135,12 +135,12 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({
                           #{res.rank}
                         </span>
                         {isExact ? (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#34C759]/15 text-[#1D7A36] dark:text-[#30D158]">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#34C759]/15 text-[#1D7A36] dark:text-[#30D158] whitespace-nowrap">
                             Exact 0.00%
                           </span>
                         ) : (
                           <span
-                            className={`text-[11px] font-mono font-semibold tabular-nums ${
+                            className={`text-[11px] font-mono font-semibold tabular-nums whitespace-nowrap ${
                               res.errorPercentage < 0.001
                                 ? 'text-[#0071E3] dark:text-[#2997FF]'
                                 : 'text-[#6E6E73] dark:text-[#A1A1AA]'
@@ -152,7 +152,7 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({
                       </div>
 
                       <span
-                        className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-semibold ${
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold shrink-0 ${
                           isCopied
                             ? 'bg-[#34C759]/15 text-[#1D7A36] dark:text-[#30D158]'
                             : 'bg-black/[0.04] dark:bg-white/[0.06] text-[#6E6E73] dark:text-[#A1A1AA]'
@@ -161,35 +161,13 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({
                         {isCopied ? (
                           <>
                             <Check className="w-3 h-3" />
-                            <span>Done</span>
-                            {hasMore && (
-              <div className="p-3 border-t border-black/[0.06] dark:border-white/[0.08] bg-[#FBFBFD] dark:bg-[#141416] text-center">
-                <button
-                  type="button"
-                  onClick={() => setVisibleCount((c) => c + 30)}
-                  className="px-4 py-1.5 rounded-lg bg-black/[0.05] dark:bg-white/[0.08] hover:bg-black/[0.1] dark:hover:bg-white/[0.14] text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] transition-colors"
-                >
-                  Show more ({filteredResults.length - visibleCount} remaining)
-                </button>
-              </div>
-            )}
-          </>
+                            <span>Copied</span>
+                          </>
                         ) : (
                           <>
                             <Copy className="w-3 h-3" />
                             <span>Copy</span>
-                            {hasMore && (
-              <div className="p-3 border-t border-black/[0.06] dark:border-white/[0.08] bg-[#FBFBFD] dark:bg-[#141416] text-center">
-                <button
-                  type="button"
-                  onClick={() => setVisibleCount((c) => c + 30)}
-                  className="px-4 py-1.5 rounded-lg bg-black/[0.05] dark:bg-white/[0.08] hover:bg-black/[0.1] dark:hover:bg-white/[0.14] text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] transition-colors"
-                >
-                  Show more ({filteredResults.length - visibleCount} remaining)
-                </button>
-              </div>
-            )}
-          </>
+                          </>
                         )}
                       </span>
                     </div>
@@ -341,34 +319,12 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({
                             <>
                               <Check className="w-3 h-3" />
                               <span>Done</span>
-                              {hasMore && (
-              <div className="p-3 border-t border-black/[0.06] dark:border-white/[0.08] bg-[#FBFBFD] dark:bg-[#141416] text-center">
-                <button
-                  type="button"
-                  onClick={() => setVisibleCount((c) => c + 30)}
-                  className="px-4 py-1.5 rounded-lg bg-black/[0.05] dark:bg-white/[0.08] hover:bg-black/[0.1] dark:hover:bg-white/[0.14] text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] transition-colors"
-                >
-                  Show more ({filteredResults.length - visibleCount} remaining)
-                </button>
-              </div>
-            )}
-          </>
+                            </>
                           ) : (
                             <>
                               <Copy className="w-3 h-3" />
                               <span>Copy</span>
-                              {hasMore && (
-              <div className="p-3 border-t border-black/[0.06] dark:border-white/[0.08] bg-[#FBFBFD] dark:bg-[#141416] text-center">
-                <button
-                  type="button"
-                  onClick={() => setVisibleCount((c) => c + 30)}
-                  className="px-4 py-1.5 rounded-lg bg-black/[0.05] dark:bg-white/[0.08] hover:bg-black/[0.1] dark:hover:bg-white/[0.14] text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] transition-colors"
-                >
-                  Show more ({filteredResults.length - visibleCount} remaining)
-                </button>
-              </div>
-            )}
-          </>
+                            </>
                           )}
                         </span>
                       </td>
@@ -377,12 +333,13 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({
                 })}
               </tbody>
             </table>
+
             {hasMore && (
               <div className="p-3 border-t border-black/[0.06] dark:border-white/[0.08] bg-[#FBFBFD] dark:bg-[#141416] text-center">
                 <button
                   type="button"
                   onClick={() => setVisibleCount((c) => c + 30)}
-                  className="px-4 py-1.5 rounded-lg bg-black/[0.05] dark:bg-white/[0.08] hover:bg-black/[0.1] dark:hover:bg-white/[0.14] text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] transition-colors"
+                  className="px-4 py-2 rounded-lg bg-black/[0.05] dark:bg-white/[0.08] hover:bg-black/[0.1] dark:hover:bg-white/[0.14] text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] transition-colors"
                 >
                   Show more ({filteredResults.length - visibleCount} remaining)
                 </button>
