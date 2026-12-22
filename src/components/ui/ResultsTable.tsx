@@ -19,6 +19,7 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({
 }) => {
   const [filter, setFilter] = useState<AccuracyFilter>('all');
   const [copiedRank, setCopiedRank] = useState<number | null>(null);
+  const [visibleCount, setVisibleCount] = useState<number>(30);
 
   const filteredResults = useMemo(() => {
     switch (filter) {
@@ -32,6 +33,12 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({
         return results;
     }
   }, [results, filter]);
+
+  const displayedResults = useMemo(
+    () => filteredResults.slice(0, visibleCount),
+    [filteredResults, visibleCount]
+  );
+  const hasMore = filteredResults.length > visibleCount;
 
   const handleCopy = (r: CalculationResultRow) => {
     const text = r.gearC
@@ -73,7 +80,10 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({
               <button
                 key={opt.id}
                 type="button"
-                onClick={() => setFilter(opt.id)}
+                onClick={() => {
+                  setFilter(opt.id);
+                  setVisibleCount(30);
+                }}
                 className={`px-2 py-1 rounded-md text-[10px] sm:text-[11px] font-medium transition-all ${
                   filter === opt.id
                     ? 'bg-white dark:bg-[#111113] text-[#1D1D1F] dark:text-[#F5F5F7] shadow-sm'
@@ -100,7 +110,7 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({
           <>
             {/* Mobile Card List (Zero Horizontal Scroll) */}
             <div className="md:hidden divide-y divide-black/[0.06] dark:divide-white/[0.06]">
-              {filteredResults.map((res) => {
+              {displayedResults.map((res) => {
                 const isBest = res.rank === 1;
                 const isExact = res.errorPercentage < 0.000001;
                 const isCopied = copiedRank === res.rank;
@@ -152,12 +162,34 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({
                           <>
                             <Check className="w-3 h-3" />
                             <span>Done</span>
-                          </>
+                            {hasMore && (
+              <div className="p-3 border-t border-black/[0.06] dark:border-white/[0.08] bg-[#FBFBFD] dark:bg-[#141416] text-center">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((c) => c + 30)}
+                  className="px-4 py-1.5 rounded-lg bg-black/[0.05] dark:bg-white/[0.08] hover:bg-black/[0.1] dark:hover:bg-white/[0.14] text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] transition-colors"
+                >
+                  Show more ({filteredResults.length - visibleCount} remaining)
+                </button>
+              </div>
+            )}
+          </>
                         ) : (
                           <>
                             <Copy className="w-3 h-3" />
                             <span>Copy</span>
-                          </>
+                            {hasMore && (
+              <div className="p-3 border-t border-black/[0.06] dark:border-white/[0.08] bg-[#FBFBFD] dark:bg-[#141416] text-center">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((c) => c + 30)}
+                  className="px-4 py-1.5 rounded-lg bg-black/[0.05] dark:bg-white/[0.08] hover:bg-black/[0.1] dark:hover:bg-white/[0.14] text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] transition-colors"
+                >
+                  Show more ({filteredResults.length - visibleCount} remaining)
+                </button>
+              </div>
+            )}
+          </>
                         )}
                       </span>
                     </div>
@@ -215,7 +247,7 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({
                 </tr>
               </thead>
               <tbody className="divide-y divide-black/[0.05] dark:divide-white/[0.05]">
-                {filteredResults.map((res) => {
+                {displayedResults.map((res) => {
                   const isBest = res.rank === 1;
                   const isExact = res.errorPercentage < 0.000001;
                   const isCopied = copiedRank === res.rank;
@@ -309,12 +341,34 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({
                             <>
                               <Check className="w-3 h-3" />
                               <span>Done</span>
-                            </>
+                              {hasMore && (
+              <div className="p-3 border-t border-black/[0.06] dark:border-white/[0.08] bg-[#FBFBFD] dark:bg-[#141416] text-center">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((c) => c + 30)}
+                  className="px-4 py-1.5 rounded-lg bg-black/[0.05] dark:bg-white/[0.08] hover:bg-black/[0.1] dark:hover:bg-white/[0.14] text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] transition-colors"
+                >
+                  Show more ({filteredResults.length - visibleCount} remaining)
+                </button>
+              </div>
+            )}
+          </>
                           ) : (
                             <>
                               <Copy className="w-3 h-3" />
                               <span>Copy</span>
-                            </>
+                              {hasMore && (
+              <div className="p-3 border-t border-black/[0.06] dark:border-white/[0.08] bg-[#FBFBFD] dark:bg-[#141416] text-center">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((c) => c + 30)}
+                  className="px-4 py-1.5 rounded-lg bg-black/[0.05] dark:bg-white/[0.08] hover:bg-black/[0.1] dark:hover:bg-white/[0.14] text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] transition-colors"
+                >
+                  Show more ({filteredResults.length - visibleCount} remaining)
+                </button>
+              </div>
+            )}
+          </>
                           )}
                         </span>
                       </td>
@@ -323,6 +377,17 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({
                 })}
               </tbody>
             </table>
+            {hasMore && (
+              <div className="p-3 border-t border-black/[0.06] dark:border-white/[0.08] bg-[#FBFBFD] dark:bg-[#141416] text-center">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((c) => c + 30)}
+                  className="px-4 py-1.5 rounded-lg bg-black/[0.05] dark:bg-white/[0.08] hover:bg-black/[0.1] dark:hover:bg-white/[0.14] text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] transition-colors"
+                >
+                  Show more ({filteredResults.length - visibleCount} remaining)
+                </button>
+              </div>
+            )}
           </>
         ) : (
           <div className="h-full flex flex-col items-center justify-center p-8 text-center">

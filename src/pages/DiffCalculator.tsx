@@ -35,7 +35,10 @@ export const DiffCalculator: React.FC = () => {
       setResults([]);
       return;
     }
-    setResults(calculateGearCombinations(targetRatio, gears, 100));
+    const timer = window.setTimeout(() => {
+      setResults(calculateGearCombinations(targetRatio, gears, 100));
+    }, 150);
+    return () => window.clearTimeout(timer);
   }, [targetRatio, gears]);
 
   const exactCount = useMemo(

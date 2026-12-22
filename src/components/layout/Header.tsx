@@ -1,16 +1,20 @@
 import React from 'react';
-import { Cog, Sun, Moon } from 'lucide-react';
+import { Sun, Moon } from 'lucide-react';
 import { useAppStore } from '../../stores/useAppStore';
 
 export const Header: React.FC = () => {
   const { theme, toggleTheme } = useAppStore();
 
   return (
-    <header className="min-h-14 sm:min-h-16 pt-[env(safe-area-inset-top)] bg-white/85 dark:bg-[#111113]/85 backdrop-blur-xl border-b border-black/[0.08] dark:border-white/[0.08] px-4 sm:px-6 flex items-center justify-between select-none shrink-0 transition-colors duration-200">
+    <header className="min-h-14 sm:min-h-16 pt-[env(safe-area-inset-top)] bg-white dark:bg-[#111113] border-b border-black/[0.08] dark:border-white/[0.08] px-4 sm:px-6 flex items-center justify-between select-none shrink-0 transition-colors duration-200">
       {/* Left: Brand Logo & Title */}
       <div className="flex items-center gap-3">
-        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#1D1D1F] dark:bg-[#F5F5F7] flex items-center justify-center shadow-sm">
-          <Cog className="w-4 h-4 sm:w-5 sm:h-5 text-[#F5F5F7] dark:text-[#1D1D1F]" />
+        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden shrink-0 shadow-sm border border-black/[0.08] dark:border-white/[0.12]">
+          <img
+            src="/icons/icon-192.png"
+            alt="Sondh GearMaster Pro"
+            className="w-full h-full object-cover"
+          />
         </div>
 
         <div className="leading-tight">

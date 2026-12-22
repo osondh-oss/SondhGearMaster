@@ -11,7 +11,7 @@ export const MobileNav: React.FC<MobileNavProps> = ({ activeTab, onTabChange }) 
   return (
     <nav
       aria-label="Mobile navigation"
-      className="md:hidden px-3 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] flex items-center justify-around shrink-0 select-none z-50 transition-colors duration-200 bg-white/90 dark:bg-[#111113]/90 backdrop-blur-xl border-t border-black/[0.08] dark:border-white/[0.08]"
+      className="md:hidden px-3 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] flex items-center justify-around shrink-0 select-none z-50 transition-colors duration-200 bg-white dark:bg-[#111113] border-t border-black/[0.08] dark:border-white/[0.08]"
     >
       {NAV_ITEMS.map((item) => {
         const Icon = item.icon;
