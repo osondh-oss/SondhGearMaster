@@ -6,46 +6,44 @@ export const Header: React.FC = () => {
   const { theme, toggleTheme } = useAppStore();
 
   return (
-    <header className="h-14 sm:h-16 bg-[#0B1020] dark:bg-[#0B1020] light:bg-white border-b border-slate-800/90 dark:border-slate-800/90 light:border-slate-200 px-3.5 sm:px-6 flex items-center justify-between select-none shrink-0 shadow-sm transition-colors duration-200">
+    <header className="h-14 sm:h-16 bg-white/85 dark:bg-[#111113]/85 backdrop-blur-xl border-b border-black/[0.08] dark:border-white/[0.08] px-4 sm:px-6 flex items-center justify-between select-none shrink-0 transition-colors duration-200">
       {/* Left: Brand Logo & Title */}
-      <div className="flex items-center gap-2.5 sm:gap-3.5">
-        {/* Squircle Icon Badge */}
-        <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-blue-600 via-cyan-400 to-emerald-400 p-[1.5px] shadow-glow">
-          <div className="w-full h-full bg-[#0B1020] dark:bg-[#0B1020] light:bg-slate-900 rounded-[10px] sm:rounded-[14px] flex items-center justify-center">
-            <Cog className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-400" />
-          </div>
+      <div className="flex items-center gap-3">
+        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#1D1D1F] dark:bg-[#F5F5F7] flex items-center justify-center shadow-sm">
+          <Cog className="w-4 h-4 sm:w-5 sm:h-5 text-[#F5F5F7] dark:text-[#1D1D1F]" />
         </div>
 
-        {/* Brand Text Stack */}
-        <div className="space-y-0.5">
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <h1 className="text-sm sm:text-lg font-extrabold text-white dark:text-white light:text-slate-900 tracking-tight font-sans">
-              SONDH <span className="text-blue-500">GearMaster</span>
+        <div className="leading-tight">
+          <div className="flex items-center gap-2">
+            <h1 className="text-sm sm:text-[17px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] tracking-tight font-sans">
+              Sondh <span className="font-normal text-[#6E6E73] dark:text-[#A1A1AA]">GearMaster</span>
             </h1>
-            <span className="px-1.5 py-0.5 rounded-md sm:rounded-lg border border-cyan-500/60 bg-cyan-500/10 text-cyan-400 text-[10px] sm:text-xs font-mono font-bold tracking-wider">
+            <span className="px-1.5 py-0.5 rounded-md bg-black/[0.05] dark:bg-white/[0.08] text-[#1D1D1F] dark:text-[#F5F5F7] text-[9px] sm:text-[10px] font-mono font-semibold tracking-wider border border-black/[0.06] dark:border-white/[0.08]">
               PRO
             </span>
           </div>
-          <p className="text-[8px] sm:text-[10px] text-slate-400 dark:text-slate-400 light:text-slate-500 font-mono font-bold tracking-[0.18em] sm:tracking-[0.22em] uppercase">
-            SONDH ENGINEERING WORKS
+          <p className="text-[9px] sm:text-[10px] text-[#6E6E73] dark:text-[#71717A] font-medium tracking-[0.14em] uppercase mt-0.5">
+            Sondh Engineering Works
           </p>
         </div>
       </div>
 
-      {/* Right: Theme Switcher Toggle Button */}
+      {/* Right: Theme Switcher */}
       <button
+        type="button"
         onClick={toggleTheme}
-        className="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-slate-800/80 dark:bg-slate-800/80 light:bg-slate-100 hover:bg-slate-700 dark:hover:bg-slate-700 light:hover:bg-slate-200 border border-slate-700/60 dark:border-slate-700/60 light:border-slate-300 text-slate-200 dark:text-slate-200 light:text-slate-700 font-mono text-xs font-semibold flex items-center gap-2 transition-all shadow-sm active:scale-95"
+        aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+        className="px-3 py-1.5 rounded-full bg-black/[0.04] dark:bg-white/[0.06] hover:bg-black/[0.08] dark:hover:bg-white/[0.12] border border-black/[0.08] dark:border-white/[0.1] text-[#1D1D1F] dark:text-[#F5F5F7] text-xs font-medium flex items-center gap-2 transition-colors active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#111113]"
         title="Toggle Light / Dark Mode"
       >
         {theme === 'dark' ? (
           <>
-            <Sun className="w-4 h-4 text-amber-400" />
+            <Sun className="w-3.5 h-3.5 text-[#F5F5F7]" />
             <span className="hidden sm:inline">Light</span>
           </>
         ) : (
           <>
-            <Moon className="w-4 h-4 text-blue-600" />
+            <Moon className="w-3.5 h-3.5 text-[#1D1D1F]" />
             <span className="hidden sm:inline">Dark</span>
           </>
         )}

@@ -1,3 +1,5 @@
+export type AppTab = 'index' | 'differential' | 'inventory';
+
 export interface SimpleGearItem {
   teeth: number;
   quantity: number;

@@ -11,7 +11,7 @@ export function calculateGearCombinations(
   availableGears: SimpleGearItem[],
   maxResults = 50
 ): CalculationResultRow[] {
-  if (!targetRatio || targetRatio <= 0 || availableGears.length === 0) {
+  if (!Number.isFinite(targetRatio) || targetRatio <= 0 || availableGears.length === 0) {
     return [];
   }
 
@@ -65,23 +65,23 @@ export function calculateGearCombinations(
             const gA = pairAB.gearA;
             const gB = pairAB.gearB;
 
-            // Validate stock counts
-            const usage: Record<number, number> = {};
-            usage[gA] = (usage[gA] || 0) + 1;
-            usage[gB] = (usage[gB] || 0) + 1;
-            usage[gC] = (usage[gC] || 0) + 1;
-            usage[gD] = (usage[gD] || 0) + 1;
+            // Zero-allocation stock count validation for 4 gears (A, B, C, D)
+            const countA = 1 + (gB === gA ? 1 : 0) + (gC === gA ? 1 : 0) + (gD === gA ? 1 : 0);
+            if (countA > (gearStock.get(gA) || 0)) continue;
 
-            let stockOk = true;
-            for (const [tStr, count] of Object.entries(usage)) {
-              const t = parseInt(tStr, 10);
-              if (count > (gearStock.get(t) || 0)) {
-                stockOk = false;
-                break;
-              }
+            if (gB !== gA) {
+              const countB = 1 + (gC === gB ? 1 : 0) + (gD === gB ? 1 : 0);
+              if (countB > (gearStock.get(gB) || 0)) continue;
             }
 
-            if (!stockOk) continue;
+            if (gC !== gA && gC !== gB) {
+              const countC = 1 + (gD === gC ? 1 : 0);
+              if (countC > (gearStock.get(gC) || 0)) continue;
+            }
+
+            if (gD !== gA && gD !== gB && gD !== gC) {
+              if (1 > (gearStock.get(gD) || 0)) continue;
+            }
 
             const calcVal = (gA / gB) * (gC / gD);
             const errPct = (Math.abs(calcVal - targetRatio) / targetRatio) * 100;

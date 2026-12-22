@@ -1,96 +1,73 @@
 import React from 'react';
-import { Calculator, GitFork, Boxes, ShieldCheck } from 'lucide-react';
-import { useAppStore } from '../../stores/useAppStore';
+import { ShieldCheck } from 'lucide-react';
+import { AppTab } from '../../types';
+import { NAV_ITEMS } from '../../constants/navigation';
 
 interface SidebarProps {
-  activeTab: string;
-  onTabChange: (tab: string) => void;
+  activeTab: AppTab;
+  onTabChange: (tab: AppTab) => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
-  const { theme } = useAppStore();
-  const isDark = theme === 'dark';
-
-  const items = [
-    { id: 'index', label: 'Index Calculator', icon: Calculator, badge: 'CORE' },
-    { id: 'differential', label: 'Differential Calc', icon: GitFork, badge: 'CORE' },
-    { id: 'inventory', label: 'Gear Inventory', icon: Boxes, badge: 'DATA' },
-  ];
-
   return (
     <aside
-      className={`hidden md:flex w-56 p-3 flex-col justify-between shrink-0 select-none transition-colors duration-200 ${
-        isDark
-          ? 'bg-[#111827] border-r border-white/10 shadow-glass'
-          : 'bg-white border-r border-slate-200 shadow-sm'
-      }`}
+      aria-label="Primary navigation"
+      className="hidden md:flex w-60 p-3.5 flex-col justify-between shrink-0 select-none transition-colors duration-200 bg-[#FBFBFD] dark:bg-[#111113] border-r border-black/[0.08] dark:border-white/[0.08]"
     >
-      {/* Navigation List */}
-      <div className="space-y-1.5">
-        {items.map((item) => {
-          const Icon = item.icon;
-          const isActive = activeTab === item.id;
-          return (
-            <button
-              key={item.id}
-              onClick={() => onTabChange(item.id)}
-              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all group ${
-                isActive
-                  ? isDark
-                    ? 'bg-blue-600/20 text-blue-400 border border-blue-500/40 shadow-glow'
-                    : 'bg-blue-50 text-blue-600 border border-blue-200 font-bold'
-                  : isDark
-                  ? 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-transparent'
-              }`}
-            >
-              <div className="flex items-center gap-2.5">
-                <Icon
-                  className={`w-4 h-4 transition-colors ${
-                    isActive
-                      ? isDark
-                        ? 'text-blue-400'
-                        : 'text-blue-600'
-                      : isDark
-                      ? 'text-slate-500 group-hover:text-slate-300'
-                      : 'text-slate-400 group-hover:text-slate-600'
-                  }`}
-                />
-                <span className="truncate">{item.label}</span>
-              </div>
+      <div className="space-y-4">
+        <div className="px-3 pt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#86868B] dark:text-[#71717A]">
+          Workspace
+        </div>
+        <nav className="space-y-1">
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onTabChange(item.id)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] font-medium transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
+                  isActive
+                    ? 'bg-white dark:bg-[#1C1C1F] text-[#1D1D1F] dark:text-[#F5F5F7] border border-black/[0.08] dark:border-white/[0.1] shadow-sm font-semibold'
+                    : 'text-[#6E6E73] dark:text-[#A1A1AA] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] border border-transparent'
+                }`}
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <Icon
+                    className={`w-4 h-4 shrink-0 transition-colors ${
+                      isActive
+                        ? 'text-[#0071E3] dark:text-[#2997FF]'
+                        : 'text-[#86868B] dark:text-[#71717A] group-hover:text-[#1D1D1F] dark:group-hover:text-[#D4D4D8]'
+                    }`}
+                  />
+                  <span className="truncate">{item.label}</span>
+                </div>
 
-              {item.badge && (
                 <span
-                  className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded border shrink-0 ${
-                    item.badge === 'CORE'
-                      ? isDark
-                        ? 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30'
-                        : 'bg-cyan-50 text-cyan-700 border-cyan-200'
-                      : isDark
-                      ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
-                      : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                  className={`text-[9px] font-mono font-semibold px-1.5 py-0.5 rounded-md shrink-0 ${
+                    isActive
+                      ? 'bg-black/[0.05] dark:bg-white/[0.08] text-[#1D1D1F] dark:text-[#F5F5F7]'
+                      : 'text-[#86868B] dark:text-[#71717A]'
                   }`}
                 >
                   {item.badge}
                 </span>
-              )}
-            </button>
-          );
-        })}
+              </button>
+            );
+          })}
+        </nav>
       </div>
 
-      {/* Industrial License Bottom Card */}
-      <div
-        className={`rounded-xl p-3 border transition-colors ${
-          isDark ? 'bg-[#0B1020] border-slate-800' : 'bg-slate-50 border-slate-200'
-        }`}
-      >
-        <div className="flex items-center gap-1.5 text-xs font-bold mb-1">
-          <ShieldCheck className={`w-3.5 h-3.5 ${isDark ? 'text-emerald-400' : 'text-emerald-600'}`} />
-          <span className={isDark ? 'text-slate-200' : 'text-slate-800'}>Industrial License</span>
+      {/* Industrial License Footer Card */}
+      <div className="rounded-2xl p-3.5 border transition-colors bg-[#F5F5F7] dark:bg-[#18181B] border-black/[0.06] dark:border-white/[0.08]">
+        <div className="flex items-center gap-1.5 text-xs font-semibold mb-1 text-[#1D1D1F] dark:text-[#F5F5F7]">
+          <ShieldCheck className="w-3.5 h-3.5 text-[#34C759] dark:text-[#30D158]" />
+          <span>Industrial License</span>
         </div>
-        <p className={`text-[10px] leading-tight ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-          Registered to <strong className={isDark ? 'text-slate-300' : 'text-slate-700'}>Sondh Engineering Works</strong>.
+        <p className="text-[11px] leading-relaxed text-[#6E6E73] dark:text-[#A1A1AA]">
+          Registered to <strong className="font-semibold text-[#1D1D1F] dark:text-[#E4E4E7]">Sondh Engineering Works</strong>.
         </p>
       </div>
     </aside>

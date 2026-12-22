@@ -1,12 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { SimpleGearItem, FormulaConfig } from '../types';
-
-const DEFAULT_GEARS: SimpleGearItem[] = [
-  20, 24, 25, 28, 30, 32, 33, 34, 35, 36, 37, 38, 40, 41, 42, 43, 44, 45, 46,
-  47, 48, 49, 50, 52, 54, 55, 56, 58, 60, 62, 64, 65, 68, 70, 72, 75, 78, 80,
-  82, 85, 90, 92, 95, 98, 100, 105, 110, 120
-].map((t) => ({ teeth: t, quantity: t % 5 === 0 ? 2 : 1 }));
+import { DEFAULT_GEARS, DEFAULT_FORMULA_CONFIG } from '../constants/defaults';
 
 interface AppState {
   theme: 'dark' | 'light';
@@ -27,28 +22,12 @@ export const useAppStore = create<AppState>()(
     (set) => ({
       theme: 'dark',
       gears: DEFAULT_GEARS,
-      formulaConfig: {
-        indexFormula: 'Required Teeth = (A/B) × (C/D)',
-        diffFormula: '(K * sin(Helix)) / (M * S) = (A/B) × (C/D)',
-        useMachineConstant: false,
-        defaultMachineConstant: 24,
-        defaultDiffConstant: 9.549296,
-      },
+      formulaConfig: DEFAULT_FORMULA_CONFIG,
 
       toggleTheme: () => {
-        set((state) => {
-          const nextTheme = state.theme === 'dark' ? 'light' : 'dark';
-          if (typeof document !== 'undefined') {
-            if (nextTheme === 'dark') {
-              document.documentElement.classList.add('dark');
-              document.documentElement.classList.remove('light');
-            } else {
-              document.documentElement.classList.remove('dark');
-              document.documentElement.classList.add('light');
-            }
-          }
-          return { theme: nextTheme };
-        });
+        set((state) => ({
+          theme: state.theme === 'dark' ? 'light' : 'dark',
+        }));
       },
 
       addGear: (teeth, quantity) => {

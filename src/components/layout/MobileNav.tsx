@@ -1,49 +1,37 @@
 import React from 'react';
-import { Calculator, GitFork, Boxes } from 'lucide-react';
-import { useAppStore } from '../../stores/useAppStore';
+import { AppTab } from '../../types';
+import { NAV_ITEMS } from '../../constants/navigation';
 
 interface MobileNavProps {
-  activeTab: string;
-  onTabChange: (tab: string) => void;
+  activeTab: AppTab;
+  onTabChange: (tab: AppTab) => void;
 }
 
 export const MobileNav: React.FC<MobileNavProps> = ({ activeTab, onTabChange }) => {
-  const { theme } = useAppStore();
-  const isDark = theme === 'dark';
-
-  const items = [
-    { id: 'index', label: 'Index', icon: Calculator },
-    { id: 'differential', label: 'Differential', icon: GitFork },
-    { id: 'inventory', label: 'Inventory', icon: Boxes },
-  ];
-
   return (
     <nav
-      className={`md:hidden px-3 py-1 flex items-center justify-around shrink-0 select-none z-50 transition-colors duration-200 ${
-        isDark
-          ? 'bg-[#111827] border-t border-white/10 shadow-lg'
-          : 'bg-white border-t border-slate-200 shadow-md'
-      }`}
+      aria-label="Mobile navigation"
+      className="md:hidden px-3 py-1.5 flex items-center justify-around shrink-0 select-none z-50 transition-colors duration-200 bg-white/90 dark:bg-[#111113]/90 backdrop-blur-xl border-t border-black/[0.08] dark:border-white/[0.08]"
     >
-      {items.map((item) => {
+      {NAV_ITEMS.map((item) => {
         const Icon = item.icon;
         const isActive = activeTab === item.id;
         return (
           <button
             key={item.id}
+            type="button"
             onClick={() => onTabChange(item.id)}
-            className={`flex flex-col items-center justify-center py-1 px-4 rounded-xl transition-all ${
+            aria-current={isActive ? 'page' : undefined}
+            className={`flex flex-col items-center justify-center py-1 px-4 rounded-xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
               isActive
-                ? isDark
-                  ? 'text-blue-400 bg-blue-600/15 border border-blue-500/30'
-                  : 'text-blue-600 bg-blue-50 border border-blue-200'
-                : isDark
-                ? 'text-slate-400 hover:text-slate-200'
-                : 'text-slate-500 hover:text-slate-800'
+                ? 'text-[#0071E3] dark:text-[#2997FF]'
+                : 'text-[#6E6E73] dark:text-[#A1A1AA] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]'
             }`}
           >
-            <Icon className={`w-5 h-5 ${isActive ? (isDark ? 'text-blue-400' : 'text-blue-600') : (isDark ? 'text-slate-400' : 'text-slate-500')}`} />
-            <span className="text-[10px] font-mono font-bold tracking-tight mt-0.5">{item.label}</span>
+            <Icon className="w-5 h-5" />
+            <span className="text-[10px] font-medium tracking-tight mt-0.5">
+              {item.mobileLabel}
+            </span>
           </button>
         );
       })}
