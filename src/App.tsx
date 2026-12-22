@@ -35,7 +35,7 @@ export function App() {
         <Sidebar activeTab={activeTab} onTabChange={setActiveTab} />
 
         {/* Central Calculation Viewport */}
-        <main className="flex-1 overflow-hidden p-2.5 sm:p-4">
+        <main className="flex-1 overflow-y-auto md:overflow-hidden p-2.5 sm:p-4 overscroll-contain">
           <ErrorBoundary key={activeTab}>
             {activeTab === 'index' && <IndexCalculator />}
             {activeTab === 'differential' && <DiffCalculator />}

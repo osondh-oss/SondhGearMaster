@@ -85,7 +85,7 @@ export const InventoryPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-5xl mx-auto h-full flex flex-col gap-3 overflow-hidden">
+    <div className="max-w-5xl mx-auto min-h-full md:h-full flex flex-col gap-2.5 sm:gap-3 md:overflow-hidden pb-4 md:pb-0">
       {/* KPI Metrics Row */}
       <div className="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
         <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#111113] px-4 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
@@ -189,7 +189,7 @@ export const InventoryPage: React.FC = () => {
       </div>
 
       {/* Inventory Table */}
-      <div className="flex-1 rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#111113] overflow-hidden flex flex-col min-h-0 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+      <div className="flex-1 rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#111113] overflow-hidden flex flex-col min-h-[320px] md:min-h-0 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
         <div className="px-4 py-2.5 border-b border-black/[0.06] dark:border-white/[0.08] bg-[#FBFBFD] dark:bg-[#141416] flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2">
             <h2 className="text-[13px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">

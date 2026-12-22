@@ -45,7 +45,7 @@ export const DiffCalculator: React.FC = () => {
   const bestError = results.length > 0 ? results[0].errorPercentage : null;
 
   return (
-    <div className="h-full flex flex-col gap-3 overflow-hidden">
+    <div className="min-h-full md:h-full flex flex-col gap-2.5 sm:gap-3 md:overflow-hidden pb-4 md:pb-0">
       {/* Formula Card (Solid, No Gradient) */}
       <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#111113] px-4 py-3 sm:px-6 sm:py-3.5 text-center shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
         <div className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-widest bg-black/[0.04] dark:bg-white/[0.06] text-[#6E6E73] dark:text-[#A1A1AA] mb-1.5">
