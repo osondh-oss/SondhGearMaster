@@ -1,5 +1,4 @@
 import React from 'react';
-import { Sun, Moon } from 'lucide-react';
 import { useAppStore } from '../../stores/useAppStore';
 
 export const Header: React.FC = () => {
@@ -32,25 +31,22 @@ export const Header: React.FC = () => {
         </div>
       </div>
 
-      {/* Right: Theme Switcher */}
+      {/* Right: Tactile Glass Theme Switcher */}
       <button
         type="button"
+        role="switch"
+        aria-checked={theme === 'dark'}
+        data-theme={theme}
         onClick={toggleTheme}
         aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-        className="px-3 py-1.5 rounded-full bg-black/[0.04] dark:bg-white/[0.06] hover:bg-black/[0.08] dark:hover:bg-white/[0.12] border border-black/[0.08] dark:border-white/[0.1] text-[#1D1D1F] dark:text-[#F5F5F7] text-xs font-medium flex items-center gap-2 transition-colors active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#111113]"
         title="Toggle Light / Dark Mode"
+        className="theme-switch"
       >
-        {theme === 'dark' ? (
-          <>
-            <Sun className="w-3.5 h-3.5 text-[#F5F5F7]" />
-            <span className="hidden sm:inline">Light</span>
-          </>
-        ) : (
-          <>
-            <Moon className="w-3.5 h-3.5 text-[#1D1D1F]" />
-            <span className="hidden sm:inline">Dark</span>
-          </>
-        )}
+        <span className="theme-switch-label theme-switch-label-dark">DARK</span>
+        <span className="theme-switch-label theme-switch-label-light">DAY</span>
+        <span className="theme-switch-thumb">
+          <span className="theme-switch-notch" />
+        </span>
       </button>
     </header>
   );

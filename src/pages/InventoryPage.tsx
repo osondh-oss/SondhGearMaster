@@ -1,15 +1,35 @@
 import React, { useMemo, useState } from 'react';
 import * as XLSX from 'xlsx';
-import { Boxes, Layers, Ruler, Plus, Upload, Download, Check, Trash2, Search, Minus } from 'lucide-react';
+import { Boxes, Layers, Ruler, Plus, Upload, Download, Check, Trash2, Search, Minus, Pencil, X, ChevronDown } from 'lucide-react';
 import { useAppStore } from '../stores/useAppStore';
 
 export const InventoryPage: React.FC = () => {
-  const { gears, addGear, deleteGear, updateGearQuantity, importGears } = useAppStore();
+  const {
+    inventories,
+    activeInventoryId,
+    setActiveInventory,
+    createInventory,
+    renameInventory,
+    deleteInventory,
+    addGear,
+    deleteGear,
+    updateGearQuantity,
+    importGears,
+  } = useAppStore();
+
+  const activeInventory = useMemo(
+    () => inventories.find((inv) => inv.id === activeInventoryId) ?? inventories[0],
+    [inventories, activeInventoryId]
+  );
+  const gears = activeInventory?.gears ?? [];
 
   const [newTeeth, setNewTeeth] = useState<string>('24');
   const [newQuantity, setNewQuantity] = useState<string>('1');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [saved, setSaved] = useState(false);
+
+  const [inventoryAction, setInventoryAction] = useState<'none' | 'create' | 'rename' | 'delete'>('none');
+  const [inventoryNameInput, setInventoryNameInput] = useState<string>('');
 
   const filteredGears = useMemo(() => {
     const q = searchQuery.trim();
@@ -43,6 +63,25 @@ export const InventoryPage: React.FC = () => {
     setTimeout(() => setSaved(false), 2000);
   };
 
+  const handleInventoryNameSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = inventoryNameInput.trim();
+    if (!trimmed) return;
+    if (inventoryAction === 'create') {
+      createInventory(trimmed);
+    } else if (inventoryAction === 'rename' && activeInventory) {
+      renameInventory(activeInventory.id, trimmed);
+    }
+    setInventoryAction('none');
+    setInventoryNameInput('');
+  };
+
+  const handleConfirmDeleteInventory = () => {
+    if (!activeInventory || inventories.length <= 1) return;
+    deleteInventory(activeInventory.id);
+    setInventoryAction('none');
+  };
+
   const handleExportExcel = () => {
     const data = gears.map((g) => ({
       Teeth: g.teeth,
@@ -50,8 +89,9 @@ export const InventoryPage: React.FC = () => {
     }));
     const worksheet = XLSX.utils.json_to_sheet(data);
     const workbook = XLSX.utils.book_new();
+    const safeName = (activeInventory?.name ?? 'Gear_Inventory').replace(/[^a-zA-Z0-9_-]+/g, '_');
     XLSX.utils.book_append_sheet(workbook, worksheet, 'Gear Inventory');
-    XLSX.writeFile(workbook, 'Gear_Inventory.xlsx');
+    XLSX.writeFile(workbook, `${safeName}.xlsx`);
   };
 
   const handleImportExcel = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -86,6 +126,131 @@ export const InventoryPage: React.FC = () => {
 
   return (
     <div className="max-w-5xl mx-auto min-h-full md:h-full flex flex-col gap-2.5 sm:gap-3 md:overflow-hidden pb-4 md:pb-0">
+      {/* Inventory Switcher Bar */}
+      <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#111113] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+        {inventoryAction === 'none' ? (
+          <>
+            <div className="flex items-center gap-2.5 min-w-0">
+              <label
+                htmlFor="active-inventory-select"
+                className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1AA] whitespace-nowrap"
+              >
+                Inventory
+              </label>
+              <div className="relative">
+                <select
+                  id="active-inventory-select"
+                  value={activeInventory?.id ?? ''}
+                  onChange={(e) => setActiveInventory(e.target.value)}
+                  className="appearance-none rounded-lg border border-black/[0.12] dark:border-white/[0.12] bg-[#F5F5F7] dark:bg-[#18181B] pl-3 pr-9 py-1.5 text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] focus:outline-none focus:ring-2 focus:ring-[#0071E3]/30 focus:border-[#0071E3] transition-all cursor-pointer"
+                >
+                  {inventories.map((inv) => (
+                    <option key={inv.id} value={inv.id}>
+                      {inv.name} ({inv.gears.length} sizes)
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="w-3.5 h-3.5 text-[#6E6E73] dark:text-[#A1A1AA] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              </div>
+
+              <div className="flex items-center gap-0.5 pl-1 border-l border-black/[0.08] dark:border-white/[0.08]">
+                <button
+                  type="button"
+                  title="Rename inventory"
+                  aria-label="Rename inventory"
+                  onClick={() => {
+                    setInventoryNameInput(activeInventory?.name ?? '');
+                    setInventoryAction('rename');
+                  }}
+                  className="p-1.5 rounded-lg text-[#6E6E73] dark:text-[#A1A1AA] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-colors"
+                >
+                  <Pencil className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  title={inventories.length <= 1 ? 'Cannot delete the only inventory' : 'Delete inventory'}
+                  aria-label="Delete inventory"
+                  disabled={inventories.length <= 1}
+                  onClick={() => setInventoryAction('delete')}
+                  className="p-1.5 rounded-lg text-[#6E6E73] dark:text-[#A1A1AA] hover:text-[#D70015] dark:hover:text-[#FF453A] hover:bg-[#FF3B30]/10 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[#6E6E73] transition-colors"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setInventoryNameInput('');
+                setInventoryAction('create');
+              }}
+              className="btn-glass px-4 py-1.5"
+            >
+              <Plus className="w-3.5 h-3.5 relative z-10" />
+              <span className="relative z-10">New</span>
+            </button>
+          </>
+        ) : inventoryAction === 'delete' ? (
+          <div className="flex flex-wrap items-center justify-between gap-2 w-full">
+            <span className="text-xs font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+              Delete <span className="font-semibold">"{activeInventory?.name}"</span>? This cannot be undone.
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleConfirmDeleteInventory}
+                className="btn-glass-danger px-3.5 py-1.5"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                Delete
+              </button>
+              <button
+                type="button"
+                onClick={() => setInventoryAction('none')}
+                className="btn-glass-secondary px-3 py-1.5"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        ) : (
+          <form onSubmit={handleInventoryNameSubmit} className="flex flex-wrap items-center gap-2 w-full">
+            <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1AA] whitespace-nowrap">
+              {inventoryAction === 'create'
+                ? 'New inventory name (copies current gears):'
+                : 'Rename inventory:'}
+            </span>
+            <input
+              type="text"
+              autoFocus
+              value={inventoryNameInput}
+              onChange={(e) => setInventoryNameInput(e.target.value)}
+              placeholder="e.g. Machine #2 Set"
+              className="flex-1 min-w-[160px] rounded-lg border border-black/[0.12] dark:border-white/[0.12] bg-[#F5F5F7] dark:bg-[#18181B] px-3 py-1.5 text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] focus:outline-none focus:ring-2 focus:ring-[#0071E3]/30 focus:border-[#0071E3]"
+            />
+            <button
+              type="submit"
+              className="btn-glass px-3.5 py-1.5"
+            >
+              <Check className="w-3.5 h-3.5 relative z-10" />
+              <span className="relative z-10">{inventoryAction === 'create' ? 'Create' : 'Save'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setInventoryAction('none');
+                setInventoryNameInput('');
+              }}
+              className="btn-glass-secondary px-3 py-1.5"
+            >
+              <X className="w-3.5 h-3.5" />
+              Cancel
+            </button>
+          </form>
+        )}
+      </div>
+
       {/* KPI Metrics Row */}
       <div className="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
         <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#111113] px-4 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
@@ -154,15 +319,15 @@ export const InventoryPage: React.FC = () => {
 
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#2997FF] dark:hover:bg-[#3EA6FF] text-white font-semibold text-xs transition-colors"
+            className="btn-glass px-4 py-1.5"
           >
-            <Plus className="w-3.5 h-3.5" />
-            Add Gear
+            <Plus className="w-3.5 h-3.5 relative z-10" />
+            <span className="relative z-10">Add Gear</span>
           </button>
         </form>
 
         <div className="flex flex-wrap items-center justify-end gap-2">
-          <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium text-xs cursor-pointer transition-colors border bg-[#F5F5F7] dark:bg-[#18181B] hover:bg-[#E5E5EA] dark:hover:bg-[#27272A] text-[#1D1D1F] dark:text-[#F5F5F7] border-black/[0.08] dark:border-white/[0.1]">
+          <label className="btn-glass-secondary">
             <Upload className="w-3.5 h-3.5" />
             Import Excel
             <input type="file" accept=".xlsx, .xls, .csv" onChange={handleImportExcel} className="hidden" />
@@ -171,7 +336,7 @@ export const InventoryPage: React.FC = () => {
           <button
             type="button"
             onClick={handleExportExcel}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium text-xs transition-colors border bg-[#F5F5F7] dark:bg-[#18181B] hover:bg-[#E5E5EA] dark:hover:bg-[#27272A] text-[#1D1D1F] dark:text-[#F5F5F7] border-black/[0.08] dark:border-white/[0.1]"
+            className="btn-glass-secondary"
           >
             <Download className="w-3.5 h-3.5" />
             Export
@@ -180,10 +345,10 @@ export const InventoryPage: React.FC = () => {
           <button
             type="button"
             onClick={handleSave}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#1D1D1F] dark:bg-[#F5F5F7] hover:bg-black dark:hover:bg-white text-white dark:text-[#1D1D1F] font-semibold text-xs transition-colors"
+            className="btn-glass px-4 py-1.5"
           >
-            <Check className="w-3.5 h-3.5" />
-            {saved ? 'Saved' : 'Save'}
+            <Check className="w-3.5 h-3.5 relative z-10" />
+            <span className="relative z-10">{saved ? 'Saved' : 'Save'}</span>
           </button>
         </div>
       </div>
@@ -260,7 +425,7 @@ export const InventoryPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => deleteGear(g.teeth)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FF3B30]/10 hover:bg-[#FF3B30]/15 text-[#D70015] dark:text-[#FF453A] font-sans font-medium text-[11px] transition-colors"
+                      className="btn-glass-danger"
                     >
                       <Trash2 className="w-3 h-3" />
                       Delete

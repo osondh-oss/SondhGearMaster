@@ -1,8 +1,14 @@
-export type AppTab = 'index' | 'differential' | 'inventory';
+export type AppTab = 'index' | 'differential' | 'helix' | 'inventory';
 
 export interface SimpleGearItem {
   teeth: number;
   quantity: number;
+}
+
+export interface GearInventory {
+  id: string;
+  name: string;
+  gears: SimpleGearItem[];
 }
 
 export interface CalculationResultRow {

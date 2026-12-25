@@ -48,10 +48,10 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <button
               type="button"
               onClick={this.handleReset}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#111827]"
+              className="btn-glass px-5 py-2"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
-              Try again
+              <RotateCcw className="w-3.5 h-3.5 relative z-10" />
+              <span className="relative z-10">Try again</span>
             </button>
           </div>
         </div>

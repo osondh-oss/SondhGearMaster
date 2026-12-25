@@ -5,6 +5,7 @@ import { MobileNav } from './components/layout/MobileNav';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import { IndexCalculator } from './pages/IndexCalculator';
 import { DiffCalculator } from './pages/DiffCalculator';
+import { HelixAngleCalculator } from './pages/HelixAngleCalculator';
 import { InventoryPage } from './pages/InventoryPage';
 import { useAppStore } from './stores/useAppStore';
 import { AppTab } from './types';
@@ -39,6 +40,7 @@ export function App() {
           <ErrorBoundary key={activeTab}>
             {activeTab === 'index' && <IndexCalculator />}
             {activeTab === 'differential' && <DiffCalculator />}
+            {activeTab === 'helix' && <HelixAngleCalculator />}
             {activeTab === 'inventory' && <InventoryPage />}
           </ErrorBoundary>
         </main>
