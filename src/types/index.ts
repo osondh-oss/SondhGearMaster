@@ -1,4 +1,4 @@
-export type AppTab = 'index' | 'differential' | 'helix' | 'inventory';
+export type AppTab = 'index' | 'differential' | 'helix' | 'advanced-gear' | 'inventory';
 
 export interface SimpleGearItem {
   teeth: number;

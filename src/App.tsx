@@ -6,6 +6,7 @@ import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import { IndexCalculator } from './pages/IndexCalculator';
 import { DiffCalculator } from './pages/DiffCalculator';
 import { HelixAngleCalculator } from './pages/HelixAngleCalculator';
+import { AdvancedGearCalculator } from './pages/AdvancedGearCalculator';
 import { InventoryPage } from './pages/InventoryPage';
 import { useAppStore } from './stores/useAppStore';
 import { AppTab } from './types';
@@ -41,6 +42,7 @@ export function App() {
             {activeTab === 'index' && <IndexCalculator />}
             {activeTab === 'differential' && <DiffCalculator />}
             {activeTab === 'helix' && <HelixAngleCalculator />}
+            {activeTab === 'advanced-gear' && <AdvancedGearCalculator />}
             {activeTab === 'inventory' && <InventoryPage />}
           </ErrorBoundary>
         </main>

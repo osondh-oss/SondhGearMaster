@@ -1,4 +1,4 @@
-import { Calculator, GitFork, Compass, Boxes, type LucideIcon } from 'lucide-react';
+import { Calculator, GitFork, Compass, Cog, Boxes, type LucideIcon } from 'lucide-react';
 import { AppTab } from '../types';
 
 export interface NavItem {
@@ -29,6 +29,13 @@ export const NAV_ITEMS: NavItem[] = [
     label: 'Helix Angle Calculator',
     mobileLabel: 'Helix',
     icon: Compass,
+    badge: 'CORE',
+  },
+  {
+    id: 'advanced-gear',
+    label: 'Advanced Gear Calculator',
+    mobileLabel: 'Advanced',
+    icon: Cog,
     badge: 'CORE',
   },
   {
