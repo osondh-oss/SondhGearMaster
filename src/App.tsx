@@ -24,10 +24,15 @@ export function App() {
       root.classList.remove('dark');
       root.classList.add('light');
     }
+
+    const themeColor = theme === 'dark' ? '#111113' : '#F5F5F7';
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+      meta.setAttribute('content', themeColor);
+    });
   }, [theme]);
 
   return (
-    <div className="h-screen w-screen flex flex-col font-sans overflow-hidden selection:bg-[#0071E3] selection:text-white transition-colors duration-200 bg-[#F5F5F7] dark:bg-[#09090B] text-[#1D1D1F] dark:text-[#F5F5F7]">
+    <div className="h-[100dvh] w-screen flex flex-col font-sans overflow-hidden selection:bg-[#0071E3] selection:text-white transition-colors duration-200 bg-[#F5F5F7] dark:bg-[#09090B] text-[#1D1D1F] dark:text-[#F5F5F7]">
       {/* Top Header Branding */}
       <Header />
 

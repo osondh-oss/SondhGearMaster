@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Calculator, Ruler, CircleDot, Compass, Sigma } from 'lucide-react';
+import { Ruler, CircleDot, Compass, Sigma } from 'lucide-react';
 import { useAppStore } from '../stores/useAppStore';
 import { FormulaModal } from '../components/ui/FormulaModal';
 
@@ -9,66 +9,40 @@ interface HelixResult {
   helixAngleDeg: number;
 }
 
-const computeHelix = (moduleStr: string, hobDiameterStr: string, startStr: string): HelixResult | null => {
-  const M = parseFloat(moduleStr);
-  const D = parseFloat(hobDiameterStr);
-  const S = parseFloat(startStr);
-  if (!Number.isFinite(M) || M <= 0 || !Number.isFinite(D) || D <= 0 || !Number.isFinite(S) || S <= 0) {
-    return null;
-  }
-  const toothDepth = M * 2.25;
-  const pcd = D - toothDepth;
-  if (pcd <= 0) return null;
-  const helixAngleDeg = (Math.atan((M * S) / pcd) * 180) / Math.PI;
-  return { toothDepth, pcd, helixAngleDeg };
-};
+const num = (s: string) => (s.trim() === '' ? 0 : parseFloat(s));
 
 export const HelixAngleCalculator: React.FC = () => {
   const { helixCalc, updateHelixCalc } = useAppStore();
   const { moduleVal, hobDiameter, start } = helixCalc;
-  const [error, setError] = useState<string | null>(null);
-  const [submitted, setSubmitted] = useState<boolean>(true);
   const [showFormula, setShowFormula] = useState<boolean>(false);
 
-  const result = useMemo(
-    () => (submitted ? computeHelix(moduleVal, hobDiameter, start) : null),
-    [submitted, moduleVal, hobDiameter, start]
-  );
+  const { result, error } = useMemo((): { result: HelixResult | null; error: string | null } => {
+    const M = num(moduleVal);
+    const D = num(hobDiameter);
+    const S = num(start);
 
-  const handleCalculate = (e: React.FormEvent) => {
-    e.preventDefault();
-    const M = parseFloat(moduleVal);
-    const D = parseFloat(hobDiameter);
-    const S = parseFloat(start);
-
-    if (!Number.isFinite(M) || M <= 0) {
-      setError('Please enter a valid positive number for Module (M).');
-      setSubmitted(false);
-      return;
+    if (!Number.isFinite(M) || !Number.isFinite(D) || !Number.isFinite(S)) {
+      return { result: null, error: 'Please enter valid numbers.' };
     }
-    if (!Number.isFinite(D) || D <= 0) {
-      setError('Please enter a valid positive number for Hob Diameter (mm).');
-      setSubmitted(false);
-      return;
+    if (M < 0 || D < 0 || S < 0) {
+      return { result: null, error: 'Values cannot be negative.' };
     }
-    if (!Number.isFinite(S) || S <= 0) {
-      setError('Please enter a valid positive number for Start.');
-      setSubmitted(false);
-      return;
+    if (M === 0 || D === 0 || S === 0) {
+      return { result: null, error: null };
     }
 
     const toothDepth = M * 2.25;
     const pcd = D - toothDepth;
-
     if (pcd <= 0) {
-      setError('Hob Diameter (mm) must be greater than Tooth Depth (M × 2.25).');
-      setSubmitted(false);
-      return;
+      return {
+        result: null,
+        error: 'Hob Diameter (mm) must be greater than Tooth Depth (M × 2.25).',
+      };
     }
 
-    setError(null);
-    setSubmitted(true);
-  };
+    const helixAngleDeg = (Math.atan((M * S) / pcd) * 180) / Math.PI;
+    return { result: { toothDepth, pcd, helixAngleDeg }, error: null };
+  }, [moduleVal, hobDiameter, start]);
 
   return (
     <div className="max-w-4xl mx-auto min-h-full md:h-full flex flex-col gap-2.5 sm:gap-3 md:overflow-y-auto pb-4 md:pb-0">
@@ -95,10 +69,7 @@ export const HelixAngleCalculator: React.FC = () => {
       </FormulaModal>
 
       {/* Input Controls Card */}
-      <form
-        onSubmit={handleCalculate}
-        className="ui-card px-3.5 py-3 shrink-0"
-      >
+      <div className="ui-card px-3.5 py-3 shrink-0">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div className="flex flex-col gap-1">
             <div className="flex items-center justify-between gap-2">
@@ -123,7 +94,7 @@ export const HelixAngleCalculator: React.FC = () => {
               min="0"
               value={moduleVal}
               onChange={(e) => updateHelixCalc({ moduleVal: e.target.value })}
-              placeholder="e.g. 3"
+              placeholder="0"
               className="ui-input"
             />
           </div>
@@ -140,7 +111,7 @@ export const HelixAngleCalculator: React.FC = () => {
               min="0"
               value={hobDiameter}
               onChange={(e) => updateHelixCalc({ hobDiameter: e.target.value })}
-              placeholder="e.g. 80"
+              placeholder="0"
               className="ui-input"
             />
           </div>
@@ -157,7 +128,7 @@ export const HelixAngleCalculator: React.FC = () => {
               min="0"
               value={start}
               onChange={(e) => updateHelixCalc({ start: e.target.value })}
-              placeholder="e.g. 1"
+              placeholder="0"
               className="ui-input"
             />
           </div>
@@ -168,17 +139,7 @@ export const HelixAngleCalculator: React.FC = () => {
             {error}
           </div>
         )}
-
-        <div className="mt-4 flex justify-end">
-          <button
-            type="submit"
-            className="btn-glass px-6 py-2.5 text-sm"
-          >
-            <Calculator className="w-4 h-4 relative z-10" />
-            <span className="relative z-10">Calculate</span>
-          </button>
-        </div>
-      </form>
+      </div>
 
       {/* Output KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
@@ -188,7 +149,7 @@ export const HelixAngleCalculator: React.FC = () => {
             Helix Angle (°)
           </div>
           <div className="mt-1.5 text-xl font-mono font-semibold text-[#0071E3] dark:text-[#2997FF] tabular-nums tracking-tight">
-            {result ? `${result.helixAngleDeg.toFixed(4)}°` : '—'}
+            {result ? `${result.helixAngleDeg.toFixed(4)}°` : '0.0000°'}
           </div>
         </div>
 
@@ -198,7 +159,7 @@ export const HelixAngleCalculator: React.FC = () => {
             Tooth Depth (Td)
           </div>
           <div className="mt-1.5 text-xl font-mono font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] tabular-nums tracking-tight">
-            {result ? result.toothDepth.toFixed(4) : '—'}
+            {result ? result.toothDepth.toFixed(4) : '0.0000'}
           </div>
         </div>
 
@@ -208,7 +169,7 @@ export const HelixAngleCalculator: React.FC = () => {
             PCD
           </div>
           <div className="mt-1.5 text-xl font-mono font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] tabular-nums tracking-tight">
-            {result ? result.pcd.toFixed(4) : '—'}
+            {result ? result.pcd.toFixed(4) : '0.0000'}
           </div>
         </div>
       </div>

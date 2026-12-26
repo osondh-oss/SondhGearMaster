@@ -23,6 +23,19 @@ interface HelixCalcState {
   start: string;
 }
 
+interface AdvancedGearCalcState {
+  target: 'diameters' | 'module' | 'teeth' | 'helixAngle';
+  knownDiameter: 'D' | 'd' | 'f';
+  moduleVal: string;
+  teethVal: string;
+  DVal: string;
+  dVal: string;
+  fVal: string;
+  degVal: string;
+  minVal: string;
+  secVal: string;
+}
+
 const DEFAULT_INVENTORY_ID = 'default';
 
 const createDefaultInventory = (gears: SimpleGearItem[] = DEFAULT_GEARS): GearInventory => ({
@@ -42,6 +55,7 @@ interface AppState {
   indexInputsByInventory: Record<string, { requiredTeeth: string; machineConstant: string }>;
   diffInputsByInventory: Record<string, DiffCalcState>;
   helixCalc: HelixCalcState;
+  advancedGearCalc: AdvancedGearCalcState;
 
   // Actions
   toggleTheme: () => void;
@@ -58,6 +72,7 @@ interface AppState {
   updateIndexCalc: (data: Partial<IndexCalcState>) => void;
   updateDiffCalc: (data: Partial<DiffCalcState>) => void;
   updateHelixCalc: (data: Partial<HelixCalcState>) => void;
+  updateAdvancedGearCalc: (data: Partial<AdvancedGearCalcState>) => void;
 }
 
 export const useAppStore = create<AppState>()(
@@ -86,6 +101,18 @@ export const useAppStore = create<AppState>()(
         moduleVal: '',
         hobDiameter: '',
         start: '',
+      },
+      advancedGearCalc: {
+        target: 'diameters',
+        knownDiameter: 'd',
+        moduleVal: '',
+        teethVal: '',
+        DVal: '',
+        dVal: '',
+        fVal: '',
+        degVal: '',
+        minVal: '',
+        secVal: '',
       },
 
       toggleTheme: () => {
@@ -299,6 +326,12 @@ export const useAppStore = create<AppState>()(
           helixCalc: { ...state.helixCalc, ...data },
         }));
       },
+
+      updateAdvancedGearCalc: (data) => {
+        set((state) => ({
+          advancedGearCalc: { ...state.advancedGearCalc, ...data },
+        }));
+      },
     }),
     {
       name: 'sondh-gearmaster-v2-store',
@@ -348,6 +381,10 @@ export const useAppStore = create<AppState>()(
           helixCalc: {
             ...currentState.helixCalc,
             ...(persisted.helixCalc ?? {}),
+          },
+          advancedGearCalc: {
+            ...currentState.advancedGearCalc,
+            ...(persisted.advancedGearCalc ?? {}),
           },
           indexInputsByInventory: persisted.indexInputsByInventory ?? {},
           diffInputsByInventory: persisted.diffInputsByInventory ?? {},
