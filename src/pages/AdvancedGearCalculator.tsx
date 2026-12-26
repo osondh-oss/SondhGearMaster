@@ -373,7 +373,7 @@ export const AdvancedGearCalculator: React.FC = () => {
           />
         </div>
 
-        <div className="space-y-2.5">
+        <div className="grid grid-cols-3 gap-2">
           {DIAMETER_META.map(({ key, label }) => {
             const isOutput = target === 'diameters';
             const isSelectedKnown = !isOutput && knownDiameter === key;
@@ -381,47 +381,49 @@ export const AdvancedGearCalculator: React.FC = () => {
             const setVal = key === 'D' ? setDVal : key === 'd' ? setdVal : setfVal;
             const outVal = key === 'D' ? computed.D : key === 'd' ? computed.d : computed.f;
 
-            return (
-              <div key={key}>
-                <div className="flex items-baseline gap-2 mb-1">
+            return isOutput ? (
+              <div
+                key={key}
+                className="rounded-xl px-2 py-2.5 bg-white/70 dark:bg-[#111113]/60 border border-[#0071E3]/15 dark:border-[#2997FF]/20 text-center"
+              >
+                <div className="text-[10px] font-medium text-[#6E6E73] dark:text-[#A1A1AA]">
+                  <span className="font-mono font-bold text-[#0071E3] dark:text-[#2997FF]">{key}</span>{' '}
+                  {label}
+                </div>
+                <div className="mt-1 text-sm sm:text-base font-mono font-semibold text-[#0071E3] dark:text-[#2997FF] tabular-nums">
+                  {fmt3(outVal)}
+                </div>
+              </div>
+            ) : (
+              <div key={key} className="flex flex-col gap-1">
+                <label className="text-[10px] font-medium text-[#6E6E73] dark:text-[#A1A1AA] px-0.5 truncate">
                   <span
-                    className={`text-xs font-mono font-bold ${
-                      isOutput || isSelectedKnown
-                        ? 'text-[#0071E3] dark:text-[#2997FF]'
-                        : 'text-[#6E6E73] dark:text-[#A1A1AA]'
+                    className={`font-mono font-bold ${
+                      isSelectedKnown ? 'text-[#0071E3] dark:text-[#2997FF]' : ''
                     }`}
                   >
                     {key}
-                  </span>
-                  <span className="text-[11px] font-medium text-[#6E6E73] dark:text-[#A1A1AA]">
-                    {label}
-                  </span>
-                </div>
-
-                {isOutput ? (
-                  <div className="text-xl font-mono font-semibold text-[#0071E3] dark:text-[#2997FF] tabular-nums">
-                    {fmt3(outVal)} <span className="text-xs font-normal opacity-75">mm</span>
-                  </div>
-                ) : (
-                  <input
-                    type="number"
-                    step="any"
-                    min="0"
-                    aria-label={`${label} diameter ${key}`}
-                    placeholder="0"
-                    value={val}
-                    onFocus={() => setKnownDiameter(key)}
-                    onChange={(e) => {
-                      setKnownDiameter(key);
-                      setVal(e.target.value);
-                    }}
-                    className={`${pillInputClass} ${
-                      isSelectedKnown
-                        ? 'border-[#0071E3]/50 dark:border-[#2997FF]/50'
-                        : 'opacity-75'
-                    }`}
-                  />
-                )}
+                  </span>{' '}
+                  {label}
+                </label>
+                <input
+                  type="number"
+                  step="any"
+                  min="0"
+                  aria-label={`${label} diameter ${key}`}
+                  placeholder="0"
+                  value={val}
+                  onFocus={() => setKnownDiameter(key)}
+                  onChange={(e) => {
+                    setKnownDiameter(key);
+                    setVal(e.target.value);
+                  }}
+                  className={`${pillInputClass} text-center px-2 ${
+                    isSelectedKnown
+                      ? 'border-[#0071E3]/50 dark:border-[#2997FF]/50'
+                      : 'opacity-75'
+                  }`}
+                />
               </div>
             );
           })}
